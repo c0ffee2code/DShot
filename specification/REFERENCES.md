@@ -2,7 +2,7 @@
 
 Registry of external material (videos, articles, repositories) relevant to this project. This is a
 pointer list, not evidence: a reference gives background or a lead, and a claim taken from one is
-verified against AM32's source (`AM32.md`) or a bench measurement (README's Operational Envelope, the bug reports, `KM55A2_DEFAULTS.md`) before the
+verified against AM32's source (`AM32.md`) or a bench measurement (README's Operational Envelope, the bug reports, `KM55A2.md`) before the
 project relies on it.
 
 ## How to add an entry
@@ -35,3 +35,5 @@ who the claim comes from (the video, the owner, or the repo).
 | R-005 | repo | Passthrough reference | [BrushlessPower/BlHeli-Passthrough](https://github.com/BrushlessPower/BlHeli-Passthrough/tree/main/RP2040) @ `ee58a4a` | 2026-11-03 | Found by the owner. Arduino C++ MSP + 4-way passthrough for RP2040; the model for `tools/esc_buddy/`. |
 | R-006 | repo | AM32 bootloader | [am32-firmware/AM32-bootloader](https://github.com/am32-firmware/AM32-bootloader) @ `578ff29` | 2026-11-03 | Separate from the firmware repo. Entry on a high line (`checkForSignal()`), 19200 baud, command set. The ESCs run whatever bootloader the vendor flashed, not necessarily this version. |
 | R-007 | repo | AM32 configurator | [am32-firmware/am32-configurator](https://github.com/am32-firmware/am32-configurator) @ `06955fe` | 2026-11-03 | The web app. The connect sequence the buddy answers; the Pico's USB vendor ID `0x2E8A` is on its flight-controller list; it writes settings on its own when the bootloader version reads `0xFF` (`four_way.ts`). |
+| R-008 | repo | OpenESC hardware | [OpenDrone-hw/OpenESC-20x20](https://github.com/OpenDrone-hw/OpenESC-20x20) @ `03c0dd1` | 2026-12-29 | Given by the owner. KiCad design, production flash script and release notes of the second bench ESC. Connector and MCU wiring read from the board file; the image and settings checksums match our ESC (`OPENESC_20X20.md`). Ratings (40 A, 2-6S) are the vendor's, not measured. |
+| R-009 | repo | OpenESC firmware | [OpenDrone-hw/AM32](https://github.com/OpenDrone-hw/AM32/tree/feat/openesc-20-target) @ `5f8978e` | 2026-12-29 | The fork the OpenESC ships with: AM32 2.21 plus one target; diffed against `v2.21`. |

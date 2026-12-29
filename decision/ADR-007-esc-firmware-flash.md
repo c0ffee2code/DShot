@@ -52,7 +52,7 @@ image the owner chose. The configurator is not used for flashing.** `--dump-firm
    checked before the first byte is sent.
 4. **Backup and dump first.** The settings page is saved (`--backup`, never overwritten), as for `--write`, and the ESC's firmware can be
    dumped. Downgrading is out of scope (above), but a dump is needed anyway: the shipped firmware is a 2.16 build that is
-   not the binary of any AM32 release (`specification/KM55A2_DEFAULTS.md`), so a dump was its only copy and the only image with which a flash
+   not the binary of any AM32 release (`specification/KM55A2.md`), so a dump was its only copy and the only image with which a flash
    could be rehearsed without changing anything. The owner discarded the dumps on 2026-11-10 (no downgrade is planned and the KPI baseline restarts
    on 2.22), so no copy of the shipped build is kept; `--dump-firmware` remains the way to take one. The image given to `--flash` is an AM32 `.hex` file or a `--dump-firmware` JSON.
 5. **Asking again, never skipping.** A settings write (boot byte 0 or 1) that gets no answer is asked again, up to three times; a chunk write
@@ -150,3 +150,20 @@ and keeps no older layout (`.claude/rules/esc-buddy.md`).
 - **Not verified on a real ESC:** the boot byte's effect on the power-on path; the fallback above; a flash that stops in the middle of the chunk
   writes (the re-run after one is covered by a PC test, including the case where the file name page was erased).
   Open items of the settings code (first real write of the layout 4 fields, restore after a real failure) are in ADR-006.
+
+## Amendment 2026-12-29: OpenESC-20x20 flashed, bootloader version 17
+
+**Decision.** The four ESCs of the second bench ESC (OpenESC-20x20 rev3.1, `specification/OPENESC_20X20.md`) were flashed from the shipped AM32 2.21 to
+the official 2.22 release for their own target, `OPENESC_20_F421`, with the same procedure (owner's go for each).
+
+**Motivation.** Both bench ESCs run the version that `specification/AM32.md` and the ESC buddy describe.
+
+**Evidence.** GPIO 6-9, one run per ESC, about 1.5 minutes each: 108 of 108 chunks written, 0 read-back mismatches, each settings write acknowledged on
+the first try. Image SHA-256 over the application area `a936b030...4844e42e`; the `.hex` file's checksum equals the one GitHub lists for the release. A read
+after each flash showed 2.22 on that ESC and no change on those not yet flashed. The four ESCs are identical afterwards. At its first boot 2.22 changed three settings
+bytes: the version (byte 4, 21 -> 22), demag compensation (byte 14, 53 -> 0: leftover text, now off) and the temperature limit (byte 43, 141 -> 255: both
+mean disabled).
+
+**Consequences.** The procedure is now shown on two ESC models and on bootloader versions 1 and 17. All four motors run on
+this ESC under 2.22 (owner, 2026-12-29); arming time and start quality are not measured. The ESC was attached to the wingman Pico, which `esc_buddy_run.py` does not look for; a temporary wrapper outside the repository
+pointed it at that board and left the start line undriven.

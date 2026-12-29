@@ -12,4 +12,4 @@ The ESC buddy gives access to the ESCs' AM32 configuration through the main Pico
 - **Old encodings, names and branches are deleted, not kept behind a shim.** An old name is refused like any unknown name. An ESC on another layout is refused, not guessed at.
 - History stays in git and in the dated records of ADRs and READMEs.
 - Today: AM32 2.22, settings layout 4 (ADR-007).
-- Why it is built this way: ADR-006. The bench ESC and its settings: `specification/KM55A2_DEFAULTS.md` (vendor) and the README's "ESC settings as configured" (now).
+- Why it is built this way: ADR-006. The bench ESC and its settings: `specification/KM55A2.md` (vendor) and the README's "ESC settings as configured" (now).

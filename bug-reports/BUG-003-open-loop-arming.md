@@ -155,7 +155,7 @@ Betaflight never relies on a timer alone
      the tune (at least ~0.6 s for two cells by either figure), and then needs 2 s more, so `ARMED`
      comes at least ~3.6 s after the first reply: past the published 3.0 s arming bound (README,
      Operational Envelope). The bench ESCs have
-     the low-voltage cutoff off (vendor value, `specification/KM55A2_DEFAULTS.md`; the README's
+     the low-voltage cutoff off (vendor value, `specification/KM55A2.md`; the README's
      "ESC settings as configured", read after the 2.22 flash, lists it as unchanged), so this
      case does not arise on this bench. **Amendment 2026-11-11.** *Decision:* arming is tuned against AM32 2.22, or a newer release when
      one is available; no constant is changed now. *Motivation:* the figures in this report were

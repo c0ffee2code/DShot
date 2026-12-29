@@ -21,7 +21,7 @@ The reply-side checks were first run on recordings with an ESC attached on 2026-
 tests/pc/test_observer_check_am32.py. The input-side checks read our own frames.
 
 F421 is the only MCU family supported (owner, 2026-11-05): the bench ESC is an F421 (target SKYSTARS_KM55_V2_F421,
-read from the ESCs with tools/esc_buddy on 2026-11-04, specification/KM55A2_DEFAULTS.md; AM32 2.22 since 2026-11-10). The
+read from the ESCs with tools/esc_buddy on 2026-11-04, specification/KM55A2.md; AM32 2.22 since 2026-11-10). The
 speed classification's tick and the expected reply bit time are the F421 ones. Another ESC's family is not guessed here:
 read it with tools/esc_buddy/esc_buddy_run.py --read, then add its figures; a reply bit time off the F421 figure is
 reported as a warning for that reason. (The 1.02 s arming gate is the same on F421 and F051: a 1 MHz x 51 us loop timer.)

@@ -1,6 +1,6 @@
 ---
 name: esc-buddy
-description: Access the bench ESCs' AM32 configuration through the main Pico with tools/esc_buddy - read (poll) firmware, bootloader and every stored setting as JSON and compare it with the README's "ESC settings as configured" and specification/KM55A2_DEFAULTS.md (vendor), or enable passthrough so the owner can open the AM32 web configurator. Use when the user asks what the ESCs are set to, wants their settings checked or re-read, a question depends on an ESC setting (KV, poles, startup power, timing, protections), asks to change an ESC setting, or asks to enable passthrough / open the ESC configurator. Writes (named motor, start-up and protection settings, one ESC, owner's go each time) go through --write. Firmware (one ESC, owner's go each time) goes through --flash.
+description: Access the bench ESCs' AM32 configuration through the main Pico with tools/esc_buddy - read (poll) firmware, bootloader and every stored setting as JSON and compare it with the README's "ESC settings as configured" and specification/KM55A2.md (vendor), or enable passthrough so the owner can open the AM32 web configurator. Use when the user asks what the ESCs are set to, wants their settings checked or re-read, a question depends on an ESC setting (KV, poles, startup power, timing, protections), asks to change an ESC setting, or asks to enable passthrough / open the ESC configurator. Writes (named motor, start-up and protection settings, one ESC, owner's go each time) go through --write. Firmware (one ESC, owner's go each time) goes through --flash.
 ---
 
 # ESC buddy
@@ -21,4 +21,4 @@ Both talk to the ESCs' bootloaders on their signal lines. Rules (owner, 2026-11-
 - Never during a motor run. Put the action first on the command line, or the allow-list prompts for a read as well.
 
 What the tool supports, the editable properties and the guards: `tools/esc_buddy/README.md`. The recorded configuration:
-the top-level README's "ESC settings as configured" (what the ESCs hold now) and `specification/KM55A2_DEFAULTS.md` (the vendor's values).
+the top-level README's "ESC settings as configured" (what the ESCs hold now) and `specification/KM55A2.md` (the vendor's values).

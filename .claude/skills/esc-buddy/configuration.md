@@ -25,7 +25,7 @@ metadata). Exit status 1: no ESC answered.
 
 - Per ESC: `firmware` (version, as the firmware stamped it into the block), `firmware_file` (the name at 0x7BE0), `bootloader` (signature, input pin), `settings` (each with
   `byte`, `raw`, `value`), `raw_hex`; `identical` across ESCs; `error` for an ESC that did not answer.
-- Compare with the top-level README's "ESC settings as configured" (the recorded current configuration and its date; the vendor's values are in `specification/KM55A2_DEFAULTS.md`). Report any difference - field, old
+- Compare with the top-level README's "ESC settings as configured" (the recorded current configuration and its date; the vendor's values are in `specification/KM55A2.md`). Report any difference - field, old
   value, new value - and whether the four ESCs still agree. Do not update the specification page without the owner's go.
 - Lead with what changed or what the user asked about, in plain words; the full table only if asked.
 

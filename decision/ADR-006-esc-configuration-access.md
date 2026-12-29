@@ -63,7 +63,7 @@ configuration without the configurator.**
    writes no files except the `--backup` of a write; the caller decides what to keep (for example a session storing the report as its
    metadata). It does not read a scenario file: the pins are the only thing it needs to know.
 5. **A project skill** (`.claude/skills/esc-buddy/`: a router plus `configuration.md` and `passthrough.md`) so any Claude session can poll
-   the configuration, compare it with the recorded vendor defaults (`specification/KM55A2_DEFAULTS.md`) and the current configuration
+   the configuration, compare it with the recorded vendor defaults (`specification/KM55A2.md`) and the current configuration
    (README, "ESC settings as configured") and hand the owner the configurator link. Reads run without asking (owner 2026-11-04); every
    write needs the owner's go, each time (owner 2026-11-05); never during a motor run.
 6. **Backup before any settings write** (`--backup`, never overwritten) and a read-back after it, because a write replaces the only copy
@@ -135,7 +135,7 @@ program, or pre-encode the instruction once (`rp2.asm_pio_encode`) and exec the 
 
 ## Consequences
 
-- The vendor configuration is known and recorded (`specification/KM55A2_DEFAULTS.md`): AM32 2.16 target `SKYSTARS_KM55_V2_F421` (an F421 MCU -
+- The vendor configuration is known and recorded (`specification/KM55A2.md`): AM32 2.16 target `SKYSTARS_KM55_V2_F421` (an F421 MCU -
   not the E230 target retailers list), bootloader version 1, all four ESCs identical, AM32's generic template values (KV 2220, 14 poles,
   startup power 100 %, timing 15 deg, 24 kHz variable PWM, stall protection off), untuned for the fitted motors. What the ESCs hold now:
   the top-level README, "ESC settings as configured".

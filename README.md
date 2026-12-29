@@ -24,7 +24,8 @@ trail for some of the library's conservative defaults, not as current hardware.
 | **Controller** | Raspberry Pi Pico 2 | RP2350, dual ARM Cortex-M33, 150MHz |
 | **Motors** | BETAFPV LAVA Series 1104 (×4, one per ESC channel) | 7200KV, 5.3g, 12 rotor magnets (6 pole pairs) |
 | **Load** | Gemfan 2218 3-blade props, or printed RPM disks | Props: the current start-quality scope. RPM disks (2-hole, for the optical sensor): paused since 2026-11-02 |
-| **ESC** | Skystar RC KM55A2 (4-in-1) | AM32 2.22 (flashed 2026-11-09/10; shipped with a 2.16 build), target `SKYSTARS_KM55_V2_F421` (F421 MCU), bootloader v1; vendor settings as read: `specification/KM55A2_DEFAULTS.md`; as configured now: "ESC settings as configured" below |
+| **ESC 1** | Skystar RC KM55A2 (4-in-1) | AM32 2.22 (flashed 2026-11-09/10; shipped with a 2.16 build), target `SKYSTARS_KM55_V2_F421` (F421 MCU), bootloader v1; vendor settings as read: `specification/KM55A2.md`; as configured now: "ESC settings as configured" below |
+| **ESC 2** | OpenESC-20x20 rev3.1 (4-in-1, open source) | AM32 2.22 (flashed 2026-12-29; shipped with 2.21), target `OPENESC_20_F421` (F421 MCU), bootloader v17; hardware and vendor settings: `specification/OPENESC_20X20.md`. Set on all four ESCs 2026-12-29, the same values as ESC 1: KV 7180 (vendor 2220), 12 poles (14), beeper volume 1 (5); the rest is the vendor's, and 2.22 itself changed two bytes at its first boot (ADR-007, amendment 2026-12-29). All four motors run on it, checked under 2.21 and again under 2.22 with these settings (owner, 2026-12-29); no recorded session yet, so every bench measurement in this repository is from the KM55A2 |
 | **Optical RPM sensor** | Adafruit STEMMA reflective photo interrupt sensor (TCRT1000) | GPIO 14, 3.3V; 2-hole printed disk on motor 1's shaft. **Not mounted now** (owner, 2026-11-02): the disk and sensor tests were removed, see backlog item W41 |
 
 The 12-magnet count is not on BETAFPV's product page; it was counted by eye on the rotor and then
@@ -67,7 +68,7 @@ recorded only when asked.
 ### ESC settings as configured
 
 The ESCs hold the vendor's settings except for the three below (owner's go for each write, via `tools/esc_buddy/`; the vendor's values, identity and
-wire facts: `specification/KM55A2_DEFAULTS.md`). Last read 2026-11-09/10 (after the 2.22 flash, layout 4): the four ESCs of each board identical to each other, the two boards differ in poles only. Read again 2026-11-15, the four ESCs on GPIO 6-9: identical, the three rows below unchanged.
+wire facts: `specification/KM55A2.md`). Last read 2026-11-09/10 (after the 2.22 flash, layout 4): the four ESCs of each board identical to each other, the two boards differ in poles only. Read again 2026-11-15, the four ESCs on GPIO 6-9: identical, the three rows below unchanged.
 
 | Setting | Byte | Vendor | Now | Why |
 |---------|------|--------|-----|-----|
@@ -285,7 +286,7 @@ The 3.0 s bound is the constant `CLEAN_ARM_THRESHOLD_MS` (3000) in `scripts/armi
 needed an ESC reboot (4.06 s or more) across 698 archived bench sessions (mostly earlier code); that archive justifies the
 bound, not the rate. The 99% rate has **no supporting evidence on the current code yet**: about 300 clean runs are needed
 (exact one-sided 95% bound), and the long batch waits to be scheduled (backlog W35). The ESC-side figures of the input-match
-row (reply timing, bit time) are on `specification/KM55A2_DEFAULTS.md`; how the observer measures them: `tests/bench/wingman/OBSERVER.md`.
+row (reply timing, bit time) are on `specification/KM55A2.md`; how the observer measures them: `tests/bench/wingman/OBSERVER.md`.
 
 **Status of the measurement:** in progress.
 
@@ -347,7 +348,8 @@ that the motor is actually armed and spinning.
 │   ├── DSHOT.md                      # Wire protocol (vendor/host-agnostic)
 │   ├── AM32.md                       # AM32 firmware facts
 │   ├── BETAFLIGHT.md                 # Betaflight reference-host facts
-│   ├── KM55A2_DEFAULTS.md            # the bench ESC's identity and vendor settings, as read
+│   ├── KM55A2.md                     # bench ESC 1 (Skystars): identity and vendor settings, as read
+│   ├── OPENESC_20X20.md              # bench ESC 2 (OpenESC): the same, plus hardware facts from its open design
 │   └── REFERENCES.md                 # registry of external references (videos, articles, repos)
 ├── decision/
 │   └── ADR-00N-*.md                 # Architecture decision records

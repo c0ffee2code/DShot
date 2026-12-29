@@ -156,4 +156,4 @@ the new firmware, which migrates its own settings page on first boot, so run `--
 Modelled on [BlHeli-Passthrough (RP2040)](https://github.com/BrushlessPower/BlHeli-Passthrough/tree/main/RP2040); checked against
 [AM32-bootloader](https://github.com/am32-firmware/AM32-bootloader), [AM32](https://github.com/am32-firmware/AM32) and
 [am32-configurator](https://github.com/am32-firmware/am32-configurator). The bench ESC (vendor identity, settings as shipped):
-`specification/KM55A2_DEFAULTS.md`; how it is configured now: the top-level README, "ESC settings as configured".
+`specification/KM55A2.md`; how it is configured now: the top-level README, "ESC settings as configured".
