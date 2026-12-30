@@ -14,7 +14,7 @@ looks like a Betaflight flight controller in passthrough mode. Why it is built t
 | **Wiring** | 1 to 8 ESC signal lines on the main Pico, given as `--pins` (the order is ESC 1..n in the configurator and in every report). |
 
 **Not supported:** other firmware families, other settings layouts, other MCUs, updating the bootloader, anything during a motor run (the buddy
-stops DShot on all lines), changing what the throttle means (direction, 3D mode, input type: see "Properties"), and the configurator writing
+stops DShot on all lines), changing what the throttle means (3D mode, input type: see "Properties"), and the configurator writing
 through the passthrough (it is read-only; its saves are refused).
 
 ## What it can do
@@ -47,13 +47,14 @@ below, one ESC per run. Every range is the one the AM32 2.22 firmware accepts (`
 cross-checked with the AM32 configurator's own field definitions. Flags are written as exactly 0 or 1 (`on`/`off`); the multi-state fields
 take their name (any case) or number.
 
-**Editable (28):**
+**Editable (29):**
 
 | Byte | Field | Accepted values |
 |---|---|---|
 | 26 | `motor KV` | 20 to 10220 in steps of 40 (stored as (KV - 20) / 40) |
 | 27 | `motor poles` | even, 2-36 |
 | 30 | `beeper volume` | 0-11 (above 11 the firmware plays 5) |
+| 17 | `direction reversed` | on / off. The ESC cannot tell which way its motor turns (that also depends on the order of the three motor wires): watch the motor before and after |
 | 19 | `sinusoidal startup` | on / off |
 | 21 | `PWM type` | fixed / variable / by RPM |
 | 24 | `PWM frequency` | 8-144 kHz |
@@ -80,7 +81,7 @@ take their name (any case) or number.
 
 **Read-only (decoded, never written):** boot byte (0), layout version (1), bootloader version (2), firmware version (3-4, stamped by the
 firmware itself at boot); `brake on zero throttle` (13: the configurator does not show it and the source gives no list of its values, so it is
-shown raw); and the fields that change what the throttle means or are outside this bench: `direction reversed` (17), `3D mode` (18),
+shown raw); and the fields that change what the throttle means or are outside this bench: `3D mode` (18),
 `complementary PWM` (20), `30 ms interval telemetry` (31), the four servo fields (32-35), `car type reverse braking` (38), `use hall sensors`
 (39), `running brake level` (42: it changes the dead time and start-up duty), `input type` (46).
 

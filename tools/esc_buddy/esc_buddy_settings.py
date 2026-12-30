@@ -213,13 +213,14 @@ def encode_minimum_duty(text):
 
 
 # name -> (offset, encoder from the text given on the command line to the stored byte); names are FIELDS names.
-# Not writable on purpose: direction, 3D mode, complementary PWM, hall sensors, input type, servo fields, car reverse braking
+# Not writable on purpose: 3D mode, complementary PWM, hall sensors, input type, servo fields, car reverse braking
 # (they change what the throttle means or are outside this bench), running brake level (it changes the dead time), and the fields
 # whose meaning is not settled (brake on zero throttle: the configurator does not show it and the source gives no value list).
 WRITABLE = {
     "motor KV": (26, encode_kv),
     "motor poles": (27, encode_poles),
     "beeper volume": (30, encode_beeper_volume),
+    "direction reversed": (17, encode_flag),                            # which way the motor turns; read once at boot
     # start-up and running behaviour
     "sinusoidal startup": (19, encode_flag),
     "PWM type": (21, encode_choice(PWM_TYPES)),

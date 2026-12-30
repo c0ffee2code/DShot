@@ -147,6 +147,13 @@ class Encoders(unittest.TestCase):
         self.assertEqual(done, [("beeper volume", 30, 1, 5)])
         self.assertEqual([i for i in range(len(new)) if new[i] != vendor_block()[i]], [30])
 
+    def test_direction_changes_only_byte_17(self):
+        old = changed(17, 0)
+        new, done = settings.apply_changes(old, {"direction reversed": "on"})
+        self.assertEqual(done, [("direction reversed", 17, 0, 1)])
+        self.assertEqual([i for i in range(len(new)) if new[i] != old[i]], [17])
+        self.assertEqual(settings.apply_changes(new, {"direction reversed": "off"})[0], old)
+
     def test_every_writable_field_is_a_decoded_field_outside_the_protected_bytes(self):
         named = {name: offset for offset, name, _ in settings.FIELDS}
         for name, (offset, _) in settings.WRITABLE.items():
@@ -154,13 +161,13 @@ class Encoders(unittest.TestCase):
             self.assertNotIn(offset, settings.PROTECTED, name)
 
     def test_fields_the_buddy_must_not_change_are_not_writable(self):
-        for name in ("direction reversed", "3D mode (bi-direction)", "complementary PWM", "use hall sensors", "input type",
+        for name in ("3D mode (bi-direction)", "complementary PWM", "use hall sensors", "input type",
                      "running brake level", "servo low threshold", "car type reverse braking", "boot byte"):
             self.assertNotIn(name, settings.WRITABLE)
 
     def test_flags_are_written_as_exactly_0_or_1(self):
         for name in ("sinusoidal startup", "auto timing advance", "stuck rotor protection", "stall protection",
-                     "disable stick calibration"):
+                     "disable stick calibration", "direction reversed"):
             encode = settings.WRITABLE[name][1]
             self.assertEqual([encode(t) for t in ("on", "ON", "1", "off", "0")], [1, 1, 1, 0, 0])
             for text in ("2", "yes", "", "255"):
